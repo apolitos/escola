@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendiz Kids - Ensino Fundamental 5º Ano (SALVAMENTO AUTOMÁTICO)</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ====================================== */
+        /* 1. VARIÁVEIS DE COR (SUPER EXPANDIDAS) */
+        /* ====================================== */
+        :root {
+            /* Palette Base */
+            --primary: #5a2e8c; /* Roxo escuro - Ação Principal/Marca */
+            --primary-hover: #4a2777; 
+            --primary-light: #6a5acd; /* Roxo vibrante - Destaque */
+            --primary-foreground: white;
+
+            /* Secundário/Fundo */
+            --secondary: #f0f0f0; 
+            --secondary-hover: #e0e0e0;
+            --secondary-foreground: #333;
+            
+            /* Destaques e Gamificação */
+            --success: #3cb371; /* Verde - Acerto/Sucesso */
+            --success-light: #e6ffe6;
+            --warning: #ffb6c1; /* Rosa claro - Alerta/Sucesso */
+            --warning-light: #fff0f5;
+            --info: #87ceeb; /* Azul claro para info/badges */
+            --info-light: #f0f8ff; 
+            --level-up: #ffd700; /* Ouro para Level Up */
+
+            /* Base e Muted */
+            --foreground: #333;
+            --muted: #e5d4ff; /* Roxo bem clarinho */
+            --muted-foreground: #666;
+
+            /* Fundo Gradiente */
+            --background-gradient-start: #d0e6ff; /* Azul céu claro */
+            --background-gradient-end: #e5d4ff; /* Roxo bem clarinho */
+            
+            /* Sombras */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* ====================================== */
+        /* 2. ESTILOS GLOBAIS E RESET */
+        /* ====================================== */
+        body {
+            margin: 0;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, var(--background-gradient-start), var(--background-gradient-end));
+            min-height: 100vh;
+            color: var(--foreground);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        /* ====================================== */
+        /* 3. TIPOGRAFIA */
+        /* ====================================== */
+        h1 { margin: 0; font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px; }
+        h2 { font-size: 2.8rem; font-weight: 800; margin: 1rem 0; color: var(--primary); }
+        h3 { font-size: 1.8rem; font-weight: 700; margin-top: 0; color: var(--primary-light); }
+        
+        .text-center { text-align: center; }
+        .text-lg { font-size: 1.15rem; } 
+        .text-muted-foreground { color: var(--muted-foreground); }
+        .font-semibold { font-weight: 600; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+
+        /* ====================================== */
+        /* 4. LAYOUTS UTILITÁRIOS E ESPAÇAMENTO */
+        /* ====================================== */
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .flex-col { flex-direction: column; }
+        .gap-4 { gap: 1rem; }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            max-width: 700px; 
+            margin: 2rem auto;
+        }
+        
+        .mb-8 { margin-bottom: 2.5rem; }
+        .mt-4 { margin-top: 1.5rem; }
+        .mb-6 { margin-bottom: 2rem; }
+        .my-4 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+        .p-6 { padding: 1.5rem; }
+
+        /* ====================================== */
+        /* 5. COMPONENTES: BUTTONS */
+        /* ====================================== */
+        .btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            font-weight: 700;
+            transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+            margin-right: 15px;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+        
+        .btn:last-child { margin-right: 0; }
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary { background: var(--primary-light); color: var(--primary-foreground); }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+        .btn-secondary:hover { background: var(--secondary-hover); }
+        
+        .btn-outline {
+            background: white;
+            color: var(--primary-light);
+            border: 2px solid var(--primary-light);
+            margin-right: 0; 
+            min-height: 60px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .btn-outline:hover { background: var(--muted); }
+
+        /* Botão de Atividade / Ênfase (EXPANDIDO) */
+        .btn-activity {
+            background: var(--success);
+            color: var(--primary-foreground);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary);
+            box-shadow: 0 4px 0 var(--primary-hover);
+            transition: all 0.1s ease;
+        }
+        .btn-activity:hover {
+            background: #2e8b57;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 0 var(--primary-hover);
+        }
+        .btn-activity:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--primary-hover);
+        }
+        
+        /* NOVO: Botão para Desafio Específico */
+        .btn-challenge {
+            background: var(--info);
+            color: var(--primary-foreground);
+            border: 2px solid #5d9eef;
+        }
+        .btn-challenge:hover {
+            background: #62b0e7;
+        }
+
+        /* ====================================== */
+        /* 6. COMPONENTES: FEEDBACK E GAMIFICAÇÃO */
+        /* ====================================== */
+        .feedback-box {
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem auto;
+            max-width: 600px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-success {
+            background: var(--success-light);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+
+        .feedback-error {
+            background: var(--warning-light);
+            border: 2px solid var(--warning);
+            color: #d9534f;
+        }
+        
+        /* Badges (Conquistas) */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            margin: 5px;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: var(--info);
+            color: var(--primary-foreground);
+            box-shadow: var(--shadow-sm);
+        }
+        .badge-container {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        /* Sistema de Nível/XP */
+        .level-display {
+            background: var(--primary);
+            color: var(--level-up);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        /* ====================================== */
+        /* 7. COMPONENTES: CARD E CONTEÚDO */
+        /* ====================================== */
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border 0.2s ease-in-out;
+            cursor: pointer;
+            border: 3px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            min-height: 200px;
+        }
+        
+        /* CORRIGIDO: Estilo do Título do Card */
+        .card__title {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            width: 100%;
+            padding-bottom: 1rem;
+        }
+
+        .card-level {
+            cursor: default;
+            text-align: left;
+            padding: 1.5rem 2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+        }
+
+        .card.active-subject {
+            border-color: var(--primary-light);
+            border-width: 5px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            transform: translateY(-7px);
+        }
+        
+        /* Conteúdo principal - Padronização das áreas */
+        .content-section, .activity-area, .teacher-area {
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            padding: 3rem;
+            position: relative;
+        }
+
+        .content-section { background: white; }
+        .activity-area { 
+            background: var(--warning); 
+            color: var(--accent-foreground);
+        }
+        .teacher-area { 
+            background: var(--muted); 
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .content-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Área de Atividades Específica */
+        #interactive-activity {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            min-height: 250px;
+        }
+        
+        /* Estilos de input para Atividade */
+        .input-activity {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3rem;
+            border: 3px solid var(--primary-light);
+            border-radius: 10px;
+            text-align: center;
+        }
+        .input-activity:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--muted);
+        }
+        
+        /* Estilo Específico para Desafio de Elementos */
+        .element-symbol {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            text-shadow: var(--shadow-sm);
+            margin-bottom: 1rem;
+        }
+
+        /* ====================================== */
+        /* 8. MEDIA QUERIES (Responsividade) */
+        /* ====================================== */
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            .content-section, .activity-area, .teacher-area { padding: 2rem; }
+            .btn { padding: 10px 20px; font-size: 0.9rem; margin-right: 10px; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .badge { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+            .element-symbol { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="learning-site">
+        <header>
+            <div class="page-container flex justify-between items-center">
+                <h1>Aprendiz Kids</h1>
+                <nav>
+                    <a href="#" class="btn btn-secondary" onclick="event.preventDefault(); alert('Você já está na página principal!')">
+                        Início
+                    </a>
+                    <a href="#" class="btn btn-secondary" onclick="event.preventDefault(); alert('Em breve: Ajuda e Tutoriais!')">
+                        Ajuda
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page-container">
+            <section class="text-center mb-8">
+                <h2>Bem-vindo ao Mundo da Aprendizagem!</h2>
+                <p class="text-lg text-muted-foreground">
+                    Explore os desafios do 5º ano e conquiste novos conhecimentos!
+                </p>
+                <div id="badge-display" class="badge-container">
+                    </div>
+            </section>
+
+            <section id="subject-cards" class="grid-3 mb-8">
+                </section>
+
+            <section id="subject-content" class="content-section mb-8">
+                </section>
+
+            <section id="activity-area" class="activity-area mb-8" style="display: none;">
+                <h3 class="text-center mb-4">Atividade Interativa! 🧠</h3>
+                <div class="text-center mb-6">
+                    <p id="activity-message" class="mb-4 text-lg font-semibold">Prepare-se para o desafio!</p>
+                </div>
+                
+                <div id="interactive-activity">
+                    </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-secondary" onclick="setCurrentActivity('')">
+                        Voltar para Matérias
+                    </button>
+                </div>
+            </section>
+
+            <section class="teacher-area">
+                <h3 class="text-center mb-6" style="color: var(--primary);">Painel de Progresso do Aluno 📊</h3>
+                <div class="grid-3"> 
+                    
+                    <div class="card card-level" style="cursor: default;">
+                        <div class="card__title" style="color: var(--level-up); font-size: 1.5rem; padding-bottom: 0;">⭐ Nível Geral: <span id="current-level">1</span></div>
+                        <div class="card__content" style="display: block; padding: 1rem 0 0 0; width: 100%; text-align: center;">
+                            <p class="text-sm font-semibold">XP Total: <span id="total-xp">0</span></p>
+                            <div class="progress-bar-container" style="height: 10px;">
+                                <div id="xp-progress-bar" class="progress-bar" style="width: 0%; background: var(--level-up);"></div>
+                            </div>
+                            <p class="text-sm" style="color: var(--muted-foreground); margin-top: 0.5rem;">Próximo nível: <span id="xp-needed">100</span> XP</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="cursor: default;">
+                        <div class="card__title">Pontuação Detalhada</div>
+                        <div class="card__content p-6" style="display: block; width: 100%;">
+                            <p class="font-semibold">Matemática: <span id="math-score-display">0</span>/<span id="math-total-display">5</span></p>
+                            <p class="font-semibold">Português: <span id="portugues-score-display">0</span>/<span id="portugues-total-display">5</span></p>
+                            <p class="font-semibold">Ciências: <span id="ciencias-score-display">0</span>/<span id="ciencias-total-display">5</span></p>
+                            <p class="font-semibold">História: <span id="historia-score-display">0</span>/<span id="historia-total-display">5</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="cursor: default;">
+                        <div class="card__title">Lançar Desafios</div>
+                        <div class="card__content flex-col gap-4">
+                            <button class="btn btn-activity" onclick="setCurrentActivity('ditado-interativo')">
+                                Ditado Interativo
+                            </button>
+                             <button class="btn btn-challenge" onclick="setCurrentActivity('desafio-elementos')">
+                                Desafio de Elementos
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="page-container">
+                <p>Desenvolvido com carinho para o aprendizado no Ensino Fundamental.</p>
+                <p>© 2024 Aprendiz Kids. O conhecimento é a chave para o futuro! 💡</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ======================================
+        // LÓGICA JAVASCRIPT (SUPER EXPANDIDA E CORRIGIDA)
+        // ======================================
+
+        // --- ESTADO CENTRALIZADO ---
+        const quizStates = {
+            matematica: {
+                questions: [], currentIndex: 0, score: 0, totalQuestions: 0,
+                checkAnswer: checkMathAnswer, getContent: getMathContent, reset: resetMathQuiz, xpGained: 10
+            },
+            portugues: {
+                questions: [], currentIndex: 0, score: 0, totalQuestions: 0, 
+                checkAnswer: checkGenericQuizAnswer, getContent: getGenericQuizContent, reset: resetGenericQuiz, xpGained: 10
+            },
+            ciencias: {
+                questions: [], currentIndex: 0, score: 0, totalQuestions: 0, 
+                checkAnswer: checkGenericQuizAnswer, getContent: getGenericQuizContent, reset: resetGenericQuiz, xpGained: 10
+            },
+            historia: {
+                questions: [], currentIndex: 0, score: 0, totalQuestions: 0, 
+                checkAnswer: checkGenericQuizAnswer, getContent: getGenericQuizContent, reset: resetGenericQuiz, xpGained: 10
+            }
+        };
+
+        // --- ESTADO DE JOGABILIDADE ---
+        let currentSubject = 'matematica';
+        let currentActivity = '';
+        let lastQuizFeedback = { type: '', message: '' }; 
+
+        let playerLevel = 1;
+        let totalXP = 0;
+        const XP_PER_LEVEL = 100;
+        let lastLevel = 1;
+
+        // --- FUNÇÕES DE SALVAMENTO (localStorage) ---
+        function saveProgress() {
+            try {
+                const userData = {
+                    quiz: quizStates,
+                    xp: totalXP,
+                    level: playerLevel,
+                    lastLevel: lastLevel,
+                    badges: activeBadges
+                };
+                localStorage.setItem('aprendizKidsData', JSON.stringify(userData));
+                console.log("Progresso Salvo Localmente!");
+            } catch (e) {
+                console.error("Erro ao salvar progresso:", e);
+            }
+        }
+
+        function loadProgress() {
+            try {
+                const savedData = localStorage.getItem('aprendizKidsData');
+                
+                if (savedData) {
+                    const userData = JSON.parse(savedData);
+
+                    // Carrega os estados
+                    Object.keys(quizStates).forEach(key => {
+                        if (userData.quiz[key]) {
+                            Object.assign(quizStates[key], userData.quiz[key]);
+                        }
+                    });
+
+                    totalXP = userData.xp || 0;
+                    playerLevel = userData.level || 1;
+                    lastLevel = userData.lastLevel || 1;
+                    Object.assign(activeBadges, userData.badges || {});
+
+                    console.log("Progresso Carregado!");
+                }
+            } catch (e) {
+                console.error("Erro ao carregar progresso:", e);
+                // Se der erro no carregamento, continua com o estado inicial
+            }
+        }
+
+
+        // --- FUNÇÃO DE XP ---
+        function gainXP(amount) {
+            totalXP += amount;
+            
+            // Lógica de Level Up
+            if (totalXP >= playerLevel * XP_PER_LEVEL) {
+                playerLevel++;
+                
+                if (playerLevel > lastLevel) {
+                    alert(`🎉 Nível Atingido! Você agora é Nível ${playerLevel}!`);
+                    lastLevel = playerLevel;
+                }
+            }
+            render(); 
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        // --- BADGES/CONQUISTAS ---
+        const badges = {
+            'Matemática Bronze': { condition: 'quizStates.matematica.score >= 8 && quizStates.matematica.currentIndex >= quizStates.matematica.totalQuestions', icon: '🥉' },
+            'Matemática Prata': { condition: 'quizStates.matematica.score >= 12 && quizStates.matematica.currentIndex >= quizStates.matematica.totalQuestions', icon: '🥈' },
+            'Português Mestre': { condition: 'quizStates.portugues.score >= quizStates.portugues.totalQuestions', icon: '🖋️' },
+            'Cientista Júnior': { condition: 'quizStates.ciencias.score >= 8 && quizStates.ciencias.currentIndex >= quizStates.ciencias.totalQuestions', icon: '🧪' },
+            'Historiador Iniciante': { condition: 'quizStates.historia.score >= 5 && quizStates.historia.currentIndex >= quizStates.historia.totalQuestions', icon: '📜' }
+        };
+        const activeBadges = {}; 
+
+        // =======================================================
+        // --- DADOS DO QUIZ (EXPANDIDOS PARA 16 PERGUNTAS) ---
+        // =======================================================
+        const QUESTIONS_DATA = {
+            matematica: [
+                { question: "Qual o resultado da soma de **1/5 + 2/5**?", options: [{ answer: "3/10", isCorrect: false }, { answer: "3/5", isCorrect: true }, { answer: "1/2", isCorrect: false }, { answer: "2/25", isCorrect: false }] },
+                { question: "Se uma caixa tem 12 lápis e você compra 4 caixas, quantos lápis você tem no total?", options: [{ answer: "36 lápis", isCorrect: false }, { answer: "48 lápis", isCorrect: true }, { answer: "16 lápis", isCorrect: false }, { answer: "52 lápis", isCorrect: false }] },
+                { question: "João comprou um doce por R$ 3,50 e pagou com uma nota de R$ 5,00. Quanto ele recebeu de troco?", options: [{ answer: "R$ 2,50", isCorrect: false }, { answer: "R$ 1,50", isCorrect: true }, { answer: "R$ 0,50", isCorrect: false }, { answer: "R$ 3,00", isCorrect: false }] },
+                { question: "Qual é o perímetro (soma dos lados) de um quadrado cujo lado mede 5 cm?", options: [{ answer: "10 cm", isCorrect: false }, { answer: "20 cm", isCorrect: true }, { answer: "25 cm²", isCorrect: false }, { answer: "15 cm", isCorrect: false }] },
+                { question: "Qual é o nome de um polígono com 6 lados?", options: [{ answer: "Pentágono", isCorrect: false }, { answer: "Heptágono", isCorrect: false }, { answer: "Octógono", isCorrect: false }, { answer: "Hexágono", isCorrect: true }] },
+                // Pergunta 6
+                { question: "Qual o resultado de **$15 \\times 7$**?", options: [{ answer: "95", isCorrect: false }, { answer: "105", isCorrect: true }, { answer: "115", isCorrect: false }, { answer: "125", isCorrect: false }] },
+                // Pergunta 7
+                { question: "Se você dividir 120 moedas igualmente entre 8 amigos, quantas moedas cada um recebe?", options: [{ answer: "12 moedas", isCorrect: false }, { answer: "15 moedas", isCorrect: true }, { answer: "18 moedas", isCorrect: false }, { answer: "20 moedas", isCorrect: false }] },
+                // Pergunta 8
+                { question: "Qual é o nome da linha reta que divide um círculo ao meio, passando pelo centro?", options: [{ answer: "Raio", isCorrect: false }, { answer: "Circunferência", isCorrect: false }, { answer: "Diâmetro", isCorrect: true }, { answer: "Tangente", isCorrect: false }] },
+                // Pergunta 9
+                { question: "O número **0,75** em fração é equivalente a qual das opções?", options: [{ answer: "1/4", isCorrect: false }, { answer: "3/4", isCorrect: true }, { answer: "1/2", isCorrect: false }, { answer: "7/5", isCorrect: false }] },
+                // Pergunta 10
+                { question: "Quantos metros há em **3 quilômetros**?", options: [{ answer: "300 metros", isCorrect: false }, { answer: "3000 metros", isCorrect: true }, { answer: "30000 metros", isCorrect: false }, { answer: "30 metros", isCorrect: false }] },
+                // Pergunta 11
+                { question: "Se você tem 5 maçãs e come **2/5** delas, quantas maçãs você comeu?", options: [{ answer: "1 maçã", isCorrect: false }, { answer: "2 maçãs", isCorrect: true }, { answer: "3 maçãs", isCorrect: false }, { answer: "4 maçãs", isCorrect: false }] },
+                // Pergunta 12
+                { question: "Qual é o valor posicional do algarismo **3** no número **13.582**?", options: [{ answer: "Centena", isCorrect: false }, { answer: "Unidade", isCorrect: false }, { answer: "Dezena de milhar", isCorrect: false }, { answer: "Unidade de milhar", isCorrect: true }] },
+                // Pergunta 13
+                { question: "Qual é o resultado da subtração **$45,5 - 12,25$**?", options: [{ answer: "33,35", isCorrect: false }, { answer: "33,25", isCorrect: true }, { answer: "32,75", isCorrect: false }, { answer: "33,75", isCorrect: false }] },
+                // Pergunta 14 - Usando o caractere &deg; para símbolo de grau
+                { question: "Um ângulo reto mede:", options: [{ answer: "45&deg;", isCorrect: false }, { answer: "90&deg;", isCorrect: true }, { answer: "180&deg;", isCorrect: false }, { answer: "360&deg;", isCorrect: false }] },
+                // Pergunta 15
+                { question: "Qual é o menor número ímpar de 3 algarismos?", options: [{ answer: "100", isCorrect: false }, { answer: "101", isCorrect: true }, { answer: "111", isCorrect: false }, { answer: "999", isCorrect: false }] },
+                // Pergunta 16 - Usando &sup2; para cm²
+                { question: "Qual é a área (em cm&sup2;) de um retângulo com $8 \mathrm{cm}$ de comprimento e $5 \mathrm{cm}$ de largura?", options: [{ answer: "13 cm&sup2;", isCorrect: false }, { answer: "26 cm&sup2;", isCorrect: false }, { answer: "40 cm&sup2;", isCorrect: true }, { answer: "48 cm&sup2;", isCorrect: false }] }
+            ],
+            portugues: [
+                { 
+                    question: "Na frase 'O sapato é muito **macio**.', qual classe de palavra é a destacada?", 
+                    options: [
+                        { text: "Verbo", isCorrect: false, rationale: "O verbo indica ação ou estado. O verbo nesta frase é 'é' (ser)." },
+                        { text: "Substantivo", isCorrect: false, rationale: "O substantivo nomeia (sapato)." },
+                        { text: "Adjetivo", isCorrect: true, rationale: "O adjetivo qualifica o substantivo ('macio' qualifica 'sapato')." },
+                        { text: "Advérbio", isCorrect: false, rationale: "O advérbio modifica o verbo ou adjetivo ('muito' é o advérbio)." }
+                    ]
+                },
+                {
+                    question: "Qual sinal de pontuação indica que alguém vai começar a falar ou que haverá uma enumeração?",
+                    options: [
+                        { text: "Ponto Final (.)", isCorrect: false, rationale: "Usado para terminar frases declarativas." },
+                        { text: "Vírgula (,)", isCorrect: false, rationale: "Usada para separar elementos na frase." },
+                        { text: "Dois Pontos (:)", isCorrect: true, rationale: "Usado para introduzir a fala de um personagem ou uma lista." },
+                        { text: "Ponto de Exclamação (!)", isCorrect: false, rationale: "Usado para indicar surpresa ou alegria." }
+                    ]
+                },
+                {
+                    question: "Qual palavra está escrita de forma **incorreta**?",
+                    options: [
+                        { text: "Azeite", isCorrect: false, rationale: "A palavra 'azeite' está escrita corretamente." },
+                        { text: "Assúcar", isCorrect: true, rationale: "A palavra correta é 'Açúcar', escrita com Ç. Esta opção está INCORRETA." },
+                        { text: "Viagem (substantivo)", isCorrect: false, rationale: "A palavra 'viagem' (substantivo) está escrita corretamente com G." },
+                        { text: "Aniversário", isCorrect: false, rationale: "A palavra 'aniversário' está escrita corretamente." }
+                    ]
+                },
+                {
+                    question: "Qual das frases usa o **Verbo** de forma correta?",
+                    options: [
+                        { text: "Nós fomos ao parque ontem.", isCorrect: true, rationale: "O verbo 'ir' (fomos) está conjugado corretamente na primeira pessoa do plural." },
+                        { text: "Eu vai comprar o pão.", isCorrect: false, rationale: "O correto seria 'Eu vou'." },
+                        { text: "Eles comeu a pizza.", isCorrect: false, rationale: "O correto seria 'Eles comeram'." },
+                        { text: "Você somos os melhores.", isCorrect: false, rationale: "O correto seria 'Você é'." }
+                    ]
+                },
+                {
+                    question: "Na palavra 'Floricultura', qual é o **substantivo composto**?",
+                    options: [
+                        { text: "Flor", isCorrect: false, rationale: "É um substantivo simples." },
+                        { text: "Cultura", isCorrect: false, rationale: "É um substantivo simples." },
+                        { text: "Floricultura", isCorrect: true, rationale: "É formado pela junção de dois ou mais substantivos ('flor' + 'cultura')." },
+                        { text: "Nenhum", isCorrect: false, rationale: "A palavra é composta." }
+                    ]
+                },
+                // Pergunta 6
+                { question: "Qual é o plural correto da palavra **'cão'**?", options: [{ text: "Cões", isCorrect: false, rationale: "O plural de palavras terminadas em '-ão' pode ser '-ões', '-ãos' ou '-ães'." }, { text: "Cãos", isCorrect: false, rationale: "A terminação '-ãos' é usada em palavras como 'mão' (mãos)." }, { text: "Cães", isCorrect: true, rationale: "O plural correto para a palavra 'cão' é 'cães'." }, { text: "Caninos", isCorrect: false, rationale: "Caninos é uma classe de animais, não o plural da palavra." }] },
+                // Pergunta 7
+                { question: "Qual a forma verbal correta na frase: 'Ele (ir) ao mercado amanhã.'?", options: [{ text: "foi", isCorrect: false, rationale: "A forma 'foi' está no passado, mas a frase se refere ao futuro." }, { text: "vai", isCorrect: false, rationale: "Embora comum, o futuro do presente simples é 'irá'." }, { text: "irá", isCorrect: true, rationale: "O verbo 'ir' conjugado no futuro do presente para a terceira pessoa do singular é 'irá'." }, { text: "irão", isCorrect: false, rationale: "A forma 'irão' é para a terceira pessoa do plural ('Eles')." }] },
+                // Pergunta 8
+                { question: "Onde deve ser colocada a vírgula na frase: 'João comeu bolo Maria comeu pão'?", options: [{ text: "após a palavra 'João'", isCorrect: false, rationale: "A vírgula não separa o sujeito do verbo." }, { text: "após a palavra 'bolo'", isCorrect: true, rationale: "A vírgula é usada para separar orações coordenadas, como esta, onde a conjunção foi omitida." }, { text: "após a palavra 'pão'", isCorrect: false, rationale: "A vírgula não é usada para terminar a frase." }, { text: "Não precisa de vírgula", isCorrect: false, rationale: "A vírgula é necessária para clareza e separação das ideias." }] },
+                // Pergunta 9
+                { question: "A palavra **'flor'** é um substantivo:", options: [{ text: "Próprio e Composto", isCorrect: false, rationale: "Não é próprio nem composto." }, { text: "Comum e Simples", isCorrect: true, rationale: "É comum porque nomeia um ser não específico, e simples porque tem um só radical." }, { text: "Abstrato e Derivado", isCorrect: false, rationale: "Flor é um substantivo concreto." }, { text: "Coletivo e Primitivo", isCorrect: false, rationale: "Flor não é um substantivo coletivo." }] },
+                // Pergunta 10
+                { question: "A palavra que é sinônimo de **'veloz'** é:", options: [{ text: "Lento", isCorrect: false, rationale: "Lento é o antônimo (oposto) de veloz." }, { text: "Rápido", isCorrect: true, rationale: "Sinônimos são palavras com o mesmo significado ou significado semelhante." }, { text: "Forte", isCorrect: false, rationale: "Forte não está relacionado à velocidade." }, { text: "Triste", isCorrect: false, rationale: "Triste é o oposto de alegre." }] },
+                // Pergunta 11
+                { question: "Qual destas palavras é um verbo que indica uma ação no **passado**?", options: [{ text: "Comeremos", isCorrect: false, rationale: "Está no futuro." }, { text: "Andar", isCorrect: false, rationale: "Está no infinitivo, não conjugado." }, { text: "Correu", isCorrect: true, rationale: "Está no pretérito perfeito, indicando uma ação já concluída." }, { text: "Dorme", isCorrect: false, rationale: "Está no presente." }] },
+                // Pergunta 12
+                { question: "Qual palavra está escrita corretamente com **J**?", options: [{ text: "Geleia", isCorrect: false, rationale: "Geleia é escrita com G." }, { text: "Giboia", isCorrect: false, rationale: "Jiboia é escrita com J." }, { text: "Pajem", isCorrect: true, rationale: "A palavra 'pajem' é escrita com J." }, { text: "Viagem (verbo)", isCorrect: false, rationale: "Viagem (forma verbal) é escrita com J, mas o substantivo é com G." }] },
+                // Pergunta 13
+                { question: "Qual é o feminino de **'professor'**?", options: [{ text: "Professora", isCorrect: true, rationale: "O feminino da palavra 'professor' é 'professora', formado pelo acréscimo do 'a'." }, { text: "Professoro", isCorrect: false, rationale: "Esta forma não existe na norma padrão." }, { text: "Professoraço", isCorrect: false, rationale: "Este é um aumentativo." }, { text: "Professora mulher", isCorrect: false, rationale: "O substantivo tem sua forma feminina própria." }] },
+                // Pergunta 14
+                { question: "Identifique o substantivo **próprio**:", options: [{ text: "Cachorro", isCorrect: false, rationale: "Cachorro é um substantivo comum." }, { text: "Mesa", isCorrect: false, rationale: "Mesa é um substantivo comum." }, { text: "Brasil", isCorrect: true, rationale: "Substantivos próprios nomeiam seres específicos, como países, pessoas ou cidades." }, { text: "Felicidade", isCorrect: false, rationale: "Felicidade é um substantivo abstrato." }] },
+                // Pergunta 15
+                { question: "Na frase 'Que dia **lindo**!', a palavra destacada é um:", options: [{ text: "Substantivo", isCorrect: false, rationale: "Substantivo seria 'dia'." }, { text: "Advérbio", isCorrect: false, rationale: "O advérbio modifica o verbo ou adjetivo." }, { text: "Verbo", isCorrect: false, rationale: "Verbo indica ação ou estado." }, { text: "Adjetivo", isCorrect: true, rationale: "Lindo é a palavra que dá uma qualidade (característica) ao substantivo 'dia'." }] },
+                // Pergunta 16
+                { question: "Qual das palavras precisa de acento agudo?", options: [{ text: "Mesa", isCorrect: false, rationale: "Mesa é paroxítona, não acentuada." }, { text: "Duro", isCorrect: false, rationale: "Duro não é acentuada." }, { text: "Cafe", isCorrect: true, rationale: "A palavra 'café' é uma oxítona terminada em 'e' e, portanto, é acentuada." }, { text: "Pato", isCorrect: false, rationale: "Pato não é acentuada." }] }
+            ],
+            ciencias: [
+                { question: "O que as plantas produzem no processo de **Fotossíntese**?", options: [{ text: "Água e Gás Carbônico", isCorrect: false, rationale: "Gás carbônico é absorvido, não produzido." }, { text: "Glicose (alimento) e Oxigênio", isCorrect: true, rationale: "A planta produz glicose para energia e libera oxigênio para a atmosfera." }, { text: "Somente Água", isCorrect: false, rationale: "A planta absorve e libera água, mas o produto principal é o alimento." }, { text: "Vitaminas e Minerais", isCorrect: false, rationale: "Estes são nutrientes que a planta absorve do solo." }] },
+                { question: "No **Ciclo da Água**, a **Condensação** é a fase em que:", options: [{ text: "A água líquida penetra no solo.", isCorrect: false, rationale: "Esta é a infiltração." }, { text: "O vapor de água se transforma em nuvens.", isCorrect: true, rationale: "É a transformação do vapor (gasoso) em gotículas (líquido)." }, { text: "A água cai das nuvens em forma de chuva.", isCorrect: false, rationale: "Esta é a precipitação." }, { text: "A água líquida vira vapor com o calor.", isCorrect: false, rationale: "Esta é a evaporação." }] },
+                { question: "Qual grupo de alimentos é a principal fonte de **Energia** para o corpo humano?", options: [{ text: "Proteínas (carnes, ovos)", isCorrect: false, rationale: "Proteínas são usadas principalmente para construção e reparo de tecidos." }, { text: "Carboidratos (pães, massas) e Lipídios (gorduras)", isCorrect: true, rationale: "São as principais fontes de energia rápida e de reserva." }, { text: "Vitaminas e Minerais (frutas, verduras)", isCorrect: false, rationale: "Usados para regular o corpo e prevenir doenças." }, { text: "Fibras (vegetais folhosos)", isCorrect: false, rationale: "Fibras ajudam na digestão e saúde intestinal." }] },
+                { question: "Qual é a principal função do **Esqueleto** no corpo humano?", options: [{ text: "Transportar o sangue.", isCorrect: false, rationale: "Função do sistema circulatório." }, { text: "Sustentar o corpo e proteger os órgãos internos.", isCorrect: true, rationale: "O esqueleto oferece estrutura (sustentação) e proteção (caixa torácica, crânio)." }, { text: "Garantir a respiração.", isCorrect: false, rationale: "Função do sistema respiratório." }, { text: "Processar os alimentos.", isCorrect: false, rationale: "Função do sistema digestório." }] },
+                { question: "Qual é o nome da camada gasosa que protege a Terra dos raios solares ultravioleta?", options: [{ text: "Litosfera", isCorrect: false, rationale: "Litosfera é a parte sólida da Terra (rochas e solo)." }, { text: "Hidrosfera", isCorrect: false, rationale: "Hidrosfera é o conjunto de água na Terra." }, { text: "Biosfera", isCorrect: false, rationale: "Biosfera é o conjunto de todos os ecossistemas, onde a vida existe." }, { text: "Camada de Ozônio (na atmosfera)", isCorrect: true, rationale: "A Camada de Ozônio, que fica na estratosfera, absorve a maior parte da radiação UV." }] },
+                // Pergunta 6
+                { question: "Qual planeta do Sistema Solar é conhecido como o **'Planeta Vermelho'**?", options: [{ text: "Vênus", isCorrect: false, rationale: "Vênus é conhecido como 'Estrela d'Alva' ou 'Estrela da Manhã'." }, { text: "Júpiter", isCorrect: false, rationale: "Júpiter é o maior planeta do sistema solar." }, { text: "Marte", isCorrect: true, rationale: "A cor avermelhada de Marte é devido à presença de óxido de ferro (ferrugem) em sua superfície." }, { text: "Saturno", isCorrect: false, rationale: "Saturno é famoso por seus anéis." }] },
+                // Pergunta 7
+                { question: "Qual gás o corpo humano utiliza principalmente na respiração?", options: [{ text: "Gás Carbônico", isCorrect: false, rationale: "Gás carbônico é o que liberamos na expiração." }, { text: "Nitrogênio", isCorrect: false, rationale: "O nitrogênio é inerte para a respiração humana." }, { text: "Ozônio", isCorrect: false, rationale: "Ozônio é um gás na atmosfera, tóxico para a respiração." }, { text: "Oxigênio", isCorrect: true, rationale: "O oxigênio é vital para a respiração celular, sendo transportado pelo sangue." }] },
+                // Pergunta 8
+                { question: "As plantas, na cadeia alimentar, são classificadas como:", options: [{ text: "Consumidoras", isCorrect: false, rationale: "Consumidores são animais que se alimentam de outros seres vivos." }, { text: "Decompositoras", isCorrect: false, rationale: "Decompositores são fungos e bactérias." }, { text: "Produtoras", isCorrect: true, rationale: "Elas produzem seu próprio alimento através da fotossíntese, iniciando a cadeia alimentar." }, { text: "Predadoras", isCorrect: false, rationale: "Predadores são animais que caçam." }] },
+                // Pergunta 9
+                { question: "Qual parte da planta é responsável por absorver a água e os nutrientes do solo?", options: [{ text: "Folhas", isCorrect: false, rationale: "Folhas são responsáveis pela fotossíntese e respiração." }, { text: "Caule", isCorrect: false, rationale: "O caule transporta substâncias e sustenta a planta." }, { text: "Flores", isCorrect: false, rationale: "Flores são responsáveis pela reprodução." }, { text: "Raiz", isCorrect: true, rationale: "A raiz fixa a planta e é a principal responsável pela absorção de água e nutrientes." }] },
+                // Pergunta 10
+                { question: "Qual é o maior órgão do corpo humano?", options: [{ text: "Cérebro", isCorrect: false, rationale: "O cérebro é o órgão mais complexo, mas não o maior em área/peso." }, { text: "Fígado", isCorrect: false, rationale: "O fígado é a maior glândula e o maior órgão interno." }, { text: "Pulmões", isCorrect: false, rationale: "Os pulmões são vitais, mas menores que a pele." }, { text: "Pele", isCorrect: true, rationale: "A pele cobre e protege todo o corpo, sendo o maior órgão em área e peso." }] },
+                // Pergunta 11
+                { question: "A Lua é um exemplo de:", options: [{ text: "Estrela", isCorrect: false, rationale: "Estrelas produzem luz própria (Sol)." }, { text: "Planeta", isCorrect: false, rationale: "Planetas orbitam estrelas (Terra)." }, { text: "Satélite artificial", isCorrect: false, rationale: "Satélites artificiais são criados pelo homem." }, { text: "Satélite natural", isCorrect: true, rationale: "A Lua orbita a Terra, sendo um corpo celeste que não tem luz própria, mas reflete a luz solar." }] },
+                // Pergunta 12
+                { question: "Qual a principal função dos dentes na digestão?", options: [{ text: "Absorver nutrientes", isCorrect: false, rationale: "A absorção ocorre no intestino delgado." }, { text: "Triturar alimentos", isCorrect: true, rationale: "A função mecânica de cortar e moer os alimentos é essencial para a digestão química." }, { text: "Produzir saliva", isCorrect: false, rationale: "As glândulas salivares produzem saliva." }, { text: "Neutralizar ácidos", isCorrect: false, rationale: "O estômago e o intestino fazem isso." }] },
+                // Pergunta 13
+                { question: "Um animal que se alimenta apenas de outros animais é classificado como:", options: [{ text: "Herbívoro", isCorrect: false, rationale: "Herbívoros se alimentam apenas de plantas." }, { text: "Onívoro", isCorrect: false, rationale: "Onívoros se alimentam de plantas e animais." }, { text: "Carnívoro", isCorrect: true, rationale: "Animais que consomem apenas outros animais (carne) são carnívoros." }, { text: "Detritívoro", isCorrect: false, rationale: "Detritívoros se alimentam de matéria orgânica morta." }] },
+                // Pergunta 14
+                { question: "Onde a maior parte da água potável (doce) do mundo está armazenada?", options: [{ text: "Nos rios e lagos", isCorrect: false, rationale: "Rios e lagos têm apenas uma pequena fração da água doce." }, { text: "Em reservatórios subterrâneos (aquíferos)", isCorrect: false, rationale: "Aquíferos têm bastante, mas não a maioria." }, { text: "Em geleiras e calotas polares", isCorrect: true, rationale: "A maior parte da água doce está congelada em calotas polares e geleiras." }, { text: "Na atmosfera (nuvens e vapor)", isCorrect: false, rationale: "A atmosfera contém apenas uma fração da água." }] },
+                // Pergunta 15
+                { question: "O coração faz parte de qual sistema do corpo humano?", options: [{ text: "Sistema Digestório", isCorrect: false, rationale: "Digestório processa alimentos." }, { text: "Sistema Nervoso", isCorrect: false, rationale: "Nervoso controla o corpo." }, { text: "Sistema Circulatório", isCorrect: true, rationale: "O coração bombeia o sangue, que circula pelo corpo, função do sistema circulatório." }, { text: "Sistema Respiratório", isCorrect: false, rationale: "Respiratório troca gases." }] },
+                // Pergunta 16
+                { question: "Qual dos seguintes é um exemplo de ser vivo **não** visível a olho nu (microorganismo)?", options: [{ text: "Formiga", isCorrect: false, rationale: "Formigas são visíveis." }, { text: "Cogumelo", isCorrect: false, rationale: "Cogumelos são visíveis." }, { text: "Bactéria", isCorrect: true, rationale: "Bactérias são seres unicelulares que só podem ser vistos com um microscópio, sendo microorganismos." }, { text: "Minhoca", isCorrect: false, rationale: "Minhocas são visíveis." }] }
+            ],
+            historia: [
+                { question: "Qual era a principal forma de vida e organização dos povos indígenas no Brasil antes de 1500?", options: [{ text: "Viviam em grandes cidades como os Maias.", isCorrect: false, rationale: "As sociedades no Brasil eram organizadas em aldeias, não grandes centros urbanos." }, { text: "Viviam em aldeias, baseados na caça, pesca e agricultura de subsistência.", isCorrect: true, rationale: "Esta é a descrição mais precisa da vida dos Tupi-Guarani, os grupos predominantes no litoral." }, { text: "Eram comerciantes que viajavam pela América.", isCorrect: false, rationale: "O comércio não era a principal forma de subsistência." }, { text: "Exclusivamente nômade (sem moradia fixa).", isCorrect: false, rationale: "Muitos praticavam agricultura e eram seminômades." }] },
+                { question: "Qual foi a primeira capital do Brasil, durante o período colonial?", options: [{ text: "Rio de Janeiro", isCorrect: false, rationale: "Foi a segunda capital, a partir de 1763." }, { text: "São Paulo", isCorrect: false, rationale: "Nunca foi a capital colonial, apenas um centro regional." }, { text: "Salvador", isCorrect: true, rationale: "Salvador foi a capital e sede do governo-geral de 1549 a 1763." }, { text: "Recife", isCorrect: false, rationale: "Importante centro econômico, mas não a capital oficial." }] },
+                { question: "O que significa a palavra **'escambo'** praticado entre os indígenas e os portugueses no início da colonização?", options: [{ text: "Pagamento com dinheiro.", isCorrect: false, rationale: "O dinheiro não era usado pelos indígenas." }, { text: "Troca de produtos sem o uso de dinheiro.", isCorrect: true, rationale: "O escambo era a troca direta de produtos (como pau-brasil por ferramentas) no início da colonização." }, { text: "Imposto pago ao rei de Portugal.", isCorrect: false, rationale: "Este é o 'quinto' ou 'dízimo'." }, { text: "Guerra entre os povos.", isCorrect: false, rationale: "Escambo é um termo econômico." }] },
+                { question: "Em que ano a esquadra de Pedro Álvares Cabral chegou ao Brasil?", options: [{ text: "1492", isCorrect: false, rationale: "Foi o ano da chegada de Colombo à América." }, { text: "1532", isCorrect: false, rationale: "Ano em que foi fundada a primeira vila: São Vicente." }, { text: "1500", isCorrect: true, rationale: "A chegada da esquadra de Cabral, marco do 'descobrimento', foi em 22 de abril de 1500." }, { text: "1549", isCorrect: false, rationale: "Ano da fundação de Salvador, primeira capital." }] },
+                { question: "Qual foi o principal produto explorado pelos portugueses no Brasil nos primeiros anos da colonização?", options: [{ text: "Ouro", isCorrect: false, rationale: "O ouro só foi encontrado em grandes quantidades mais de um século depois." }, { text: "Cana-de-Açúcar", isCorrect: false, rationale: "O açúcar foi importante, mas o primeiro produto explorado foi o pau-brasil." }, { text: "Pau-Brasil", isCorrect: true, rationale: "A árvore de onde se extraía a tinta vermelha foi o principal produto do ciclo do pau-brasil (o período pré-colonial)." }, { text: "Café", isCorrect: false, rationale: "O café só se tornou importante no século XIX." }] },
+                // Pergunta 6
+                { question: "Qual documento legal garantiu a liberdade dos escravizados no Brasil em 1888?", options: [{ text: "Lei do Ventre Livre", isCorrect: false, rationale: "Esta lei libertava filhos de escravas nascidos a partir de 1871." }, { text: "Lei Eusébio de Queirós", isCorrect: false, rationale: "Esta lei proibia o tráfico de escravos da África." }, { text: "Lei Áurea", isCorrect: true, rationale: "A Lei Áurea foi assinada pela Princesa Isabel, pondo fim à escravidão no Brasil." }, { text: "Lei dos Sexagenários", isCorrect: false, rationale: "Esta lei libertava escravizados com mais de 60 anos." }] },
+                // Pergunta 7
+                { question: "O primeiro produto de exportação do Brasil, antes da cana-de-açúcar, foi:", options: [{ text: "Café", isCorrect: false, rationale: "O café veio muito depois." }, { text: "Ouro", isCorrect: false, rationale: "O ouro só foi encontrado no século XVIII." }, { text: "Pau-Brasil", isCorrect: true, rationale: "O ciclo inicial (pré-colonial) da economia brasileira girava em torno da exploração dessa madeira." }, { text: "Algodão", isCorrect: false, rationale: "O algodão era produzido, mas não era o foco inicial." }] },
+                // Pergunta 8
+                { question: "Em que ano o Brasil se tornou uma **República**, deixando de ser um Império?", options: [{ text: "1822", isCorrect: false, rationale: "1822 foi a Independência do Brasil (permanecendo Império)." }, { text: "1889", isCorrect: true, rationale: "A Proclamação da República ocorreu em 15 de novembro de 1889." }, { text: "1808", isCorrect: false, rationale: "1808 foi a chegada da Família Real." }, { text: "1988", isCorrect: false, rationale: "1988 foi o ano da última Constituição." }] },
+                // Pergunta 9
+                { question: "O que são os **'direitos de cidadania'**?", options: [{ text: "Direitos exclusivos de quem tem dinheiro.", isCorrect: false, rationale: "Cidadania é universal e não baseada em renda." }, { text: "Direitos de participar da vida política e social.", isCorrect: true, rationale: "Cidadania envolve direitos civis, políticos e sociais, permitindo a participação na sociedade." }, { text: "Direitos apenas de votar e ser votado.", isCorrect: false, rationale: "Votar é parte, mas não a totalidade dos direitos de cidadania." }, { text: "Direitos relacionados apenas à saúde e educação.", isCorrect: false, rationale: "Estes são direitos sociais, apenas uma parte da cidadania." }] },
+                // Pergunta 10
+                { question: "As primeiras grandes fazendas de produção de cana-de-açúcar no Brasil eram chamadas de:", options: [{ text: "Capitanias", isCorrect: false, rationale: "Capitanias eram as divisões administrativas do território." }, { text: "Aldeamentos", isCorrect: false, rationale: "Aldeamentos eram locais onde os indígenas eram reunidos." }, { text: "Engenhos", isCorrect: true, rationale: "O engenho era o complexo que abrigava a plantação, a fábrica e a moradia do açúcar." }, { text: "Sesmarias", isCorrect: false, rationale: "Sesmarias eram lotes de terra concedidos para cultivo." }] },
+                // Pergunta 11
+                { question: "Qual era o principal objetivo dos portugueses ao chegar ao Brasil em 1500?", options: [{ text: "Fundar uma nova capital para Portugal.", isCorrect: false, rationale: "O objetivo era econômico e estratégico." }, { text: "Encontrar riquezas e especiarias.", isCorrect: true, rationale: "A busca por novas rotas comerciais e fontes de riqueza, como ouro e especiarias, motivou as Grandes Navegações." }, { text: "Fazer amizade com os povos indígenas.", isCorrect: false, rationale: "Este não era o foco principal." }, { text: "Construir grandes cidades e castelos.", isCorrect: false, rationale: "Isto veio muito depois do contato inicial." }] },
+                // Pergunta 12
+                { question: "Quem foi o líder da Inconfidência Mineira, movimento pela independência do Brasil no século XVIII?", options: [{ text: "Dom Pedro I", isCorrect: false, rationale: "Dom Pedro I foi o Imperador que proclamou a Independência." }, { text: "Tiradentes", isCorrect: true, rationale: "Joaquim José da Silva Xavier (Tiradentes) foi o mártir e líder mais conhecido da Inconfidência Mineira." }, { text: "Zumbi dos Palmares", isCorrect: false, rationale: "Zumbi foi líder do Quilombo dos Palmares." }, { text: "Princesa Isabel", isCorrect: false, rationale: "Princesa Isabel assinou a Lei Áurea." }] },
+                // Pergunta 13
+                { question: "A vinda da Família Real Portuguesa para o Brasil ocorreu em qual século?", options: [{ text: "Século XV", isCorrect: false, rationale: "Século XV foi a época das Grandes Navegações." }, { text: "Século XVI", isCorrect: false, rationale: "Século XVI foi o início da colonização." }, { text: "Século XIX", isCorrect: true, rationale: "A corte portuguesa se mudou para o Rio de Janeiro em 1808, no início do século XIX." }, { text: "Século XX", isCorrect: false, rationale: "Século XX é muito recente." }] },
+                // Pergunta 14
+                { question: "O termo **'patrimônio histórico'** se refere a:", options: [{ text: "Apenas edifícios e monumentos antigos.", isCorrect: false, rationale: "O conceito é mais amplo e inclui o imaterial." }, { text: "Apenas documentos escritos.", isCorrect: false, rationale: "O conceito abrange bens materiais e imateriais." }, { text: "Bens materiais e imateriais importantes para a memória de um povo.", isCorrect: true, rationale: "Inclui edifícios, documentos, mas também tradições, festas e modos de fazer." }, { text: "Apenas obras de arte.", isCorrect: false, rationale: "Obras de arte são um tipo de bem material." }] },
+                // Pergunta 15
+                { question: "O primeiro nome dado ao Brasil pelos portugueses foi:", options: [{ text: "Terra de Santa Cruz", isCorrect: false, rationale: "Este foi o nome dado após o primeiro nome." }, { text: "Ilha de Vera Cruz", isCorrect: true, rationale: "Este foi o primeiro nome registrado, pois acreditavam ser uma ilha." }, { text: "Terra Brasilis", isCorrect: false, rationale: "Este é um nome posterior, relacionado ao pau-brasil." }, { text: "Pindorama", isCorrect: false, rationale: "Pindorama era o nome indígena do território." }] },
+                // Pergunta 16
+                { question: "O principal meio de transporte usado para levar o ouro de Minas Gerais até o litoral era:", options: [{ text: "Trens e ferrovias", isCorrect: false, rationale: "Ferrovias só foram construídas muito tempo depois." }, { text: "Navios (pelos rios)", isCorrect: false, rationale: "O transporte fluvial era limitado na região." }, { text: "Mulas e cavalos", isCorrect: true, rationale: "O transporte terrestre em condições difíceis era feito principalmente com animais de carga, formando o 'Caminho do Ouro'." }, { text: "Carros de boi", isCorrect: false, rationale: "Carros de boi eram usados, mas a mula era mais eficiente em terrenos acidentados." }] }
+            ]
+        };
+        // =======================================================
+        // --- FIM DOS DADOS DO QUIZ ---
+        // =======================================================
+
+        // --- DADOS DA ATIVIDADE INTERATIVA ---
+        const interactiveActivities = {
+            'ditado-interativo': {
+                title: 'Ditado Interativo de Palavras Difíceis 🗣️',
+                message: 'Digite a palavra corretamente após ouvi-la (aqui o áudio seria tocado).',
+                words: [{ word: 'Exceção', hint: 'Com X, C e Ç.' }, { word: 'Consciência', hint: 'Termina com ' + 'ência' }, { word: 'Higiene', hint: 'Começa com H e tem I no meio.' }, { word: 'Privilégio', hint: 'Termina com G' }, { word: 'Mexerica', hint: 'É fruta, com X.' }],
+                currentIndex: 0,
+                xpReward: 30
+            },
+            'desafio-elementos': {
+                title: 'Desafio Elementos Químicos ⚛️',
+                message: 'Adivinhe o nome dos elementos químicos a partir do seu símbolo.',
+                elements: [{ symbol: 'O', name: 'Oxigênio' }, { symbol: 'H', name: 'Hidrogênio' }, { symbol: 'Na', name: 'Sódio' }, { symbol: 'C', name: 'Carbono' }, { symbol: 'Fe', name: 'Ferro' }],
+                currentIndex: 0,
+                xpReward: 40
+            }
+        };
+
+        const subjects = {
+            portugues: { key: 'portugues', title: 'Classes de Palavras e Pontuação 🇧🇷', cardTitle: 'Português', cardImage: 'https://image.pollinations.ai/prompt/Open%20book%20with%20grammar%20rules%20and%20sentences%20flowing%2C%20vibrant%20colors%20for%205th%20grade%20students?width=80&height=80&dither=true', image_content: 'https://image.pollinations.ai/prompt/Child%20reading%20a%20story%20book%20with%20big%20colorful%20letters%2C%20basic%20grammar%20concepts%20in%20a%20cartoon%20style%2C%20for%205th%20grade%20portuguese?width=400&height=300' },
+            matematica: { key: 'matematica', title: 'Operações Fundamentais e Geometria 📐', cardTitle: 'Matemática', cardImage: 'https://image.pollinations.ai/prompt/Simple%20math%20operations%2C%20fractions%20e%20basic%20shapes%20floating%20around%2C%205th%20grade%20level?width=80&height=80&dither=true', image_content: 'https://image.pollinations.ai/prompt/Dynamic%20math%20quiz%20illustration%2C%20numbers%20e%20basic%20equations%20flying%20around%2C%20brain%20activity%2C%205th%20grade%20level?width=400&height=300' },
+            ciencias: { key: 'ciencias', title: 'O Ciclo da Vida e o Corpo Humano 💪', cardTitle: 'Ciências', cardImage: 'https://image.pollinations.ai/prompt/Water%20cycle%20diagram%2C%20simple%20food%20chain%20and%20human%20body%20digestive%20system%20illustration%2C%205th%20grade%20science?width=80&height=80&dither=true', image_content: 'https://image.pollinations.ai/prompt/Simple%20diagram%20of%20the%20water%20cycle%20with%20clouds%2C%20sun%2C%20and%20rain%2C%20educational%20style%20for%205th%20grade?width=400&height=300' },
+            historia: { key: 'historia', title: 'Povos Antigos e o Brasil Pré-colonial 🏹', cardTitle: 'História', cardImage: 'https://image.pollinations.ai/prompt/Simple%20illustration%20of%20an%20indigenous%20village%20in%20Brazil%2C%20historical%20timeline%20with%20simple%20events%2C%205th%20grade%20history?width=80&height=80&dither=true', image_content: 'https://image.pollinations.ai/prompt/Friendly%20illustration%20of%20indigenous%20people%20in%20a%20village%20near%20a%20river%2C%20historical%20timeline%20with%20simple%20events%2C%20for%205th%20grade%20history?width=400&height=300' }
+        };
+        
+        // --- FUNÇÕES UTILITÁRIAS ---
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initializeQuizzes() {
+            Object.keys(quizStates).forEach(key => {
+                quizStates[key].questions = QUESTIONS_DATA[key];
+                quizStates[key].totalQuestions = QUESTIONS_DATA[key].length;
+            });
+            
+            // CARREGA O PROGRESSO APÓS INICIALIZAR OS DADOS PADRÕES
+            loadProgress(); 
+        }
+        
+        // --- LÓGICA DE BADGES E PONTUAÇÃO ---
+        function checkBadges() {
+            Object.keys(badges).forEach(badgeKey => {
+                const condition = badges[badgeKey].condition;
+                try {
+                    if (eval(condition) && !activeBadges[badgeKey]) {
+                        activeBadges[badgeKey] = true;
+                        setTimeout(() => { 
+                            alert(`🎉 Parabéns! Você desbloqueou a Conquista: ${badgeKey} ${badges[badgeKey].icon}!`);
+                            gainXP(25);
+                            renderBadges();
+                        }, 50);
+                    }
+                } catch (e) {
+                    console.error('Erro ao checar badge:', e);
+                }
+            });
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badge-display');
+            container.innerHTML = '';
+            Object.keys(activeBadges).forEach(badgeKey => {
+                const badgeData = badges[badgeKey];
+                const badgeHTML = `<div class="badge">${badgeData.icon} ${badgeKey}</div>`;
+                container.innerHTML += badgeHTML;
+            });
+        }
+
+        function setCurrentSubject(subject) {
+            currentSubject = subject;
+            currentActivity = '';
+            lastQuizFeedback = { type: '', message: '' }; 
+            render();
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        function setCurrentActivity(activity) {
+            currentActivity = activity;
+            currentSubject = ''; 
+            lastQuizFeedback = { type: '', message: '' };
+            render();
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        // --- LÓGICA DO QUIZ DE MATEMÁTICA ---
+        function checkMathAnswer(isCorrect) {
+            const state = quizStates.matematica;
+            
+            if (isCorrect) {
+                state.score += 1;
+                lastQuizFeedback = { type: 'success', message: `Resposta correta! ✔️ Você ganhou ${state.xpGained} XP.` };
+                gainXP(state.xpGained);
+            } else {
+                const currentQuestion = state.questions[state.currentIndex];
+                const correctAnswer = currentQuestion.options.find(opt => opt.isCorrect === true).answer;
+                lastQuizFeedback = { type: 'error', message: `Resposta incorreta. ❌ A correta é: ${correctAnswer}.` };
+            }
+            state.currentIndex += 1;
+            checkBadges();
+            render(); 
+            saveProgress(); // SALVA O PROGRESSO
+        }
+        
+        function resetMathQuiz() {
+            quizStates.matematica.score = 0;
+            quizStates.matematica.currentIndex = 0;
+            lastQuizFeedback = { type: '', message: '' };
+            render();
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        function getMathContent() {
+            const state = quizStates.matematica;
+            const total = state.totalQuestions;
+
+            if (state.currentIndex >= total) {
+                const finalFeedback = state.score >= Math.floor(total * 0.7) ? 'Excelente desempenho! 🎉' : 'Ótimo trabalho! Tente novamente para aprimorar.';
+                return `
+                    <h3 class="text-center mb-6" style="color: var(--primary);">Quiz de Matemática Finalizado! 🥳</h3>
+                    <img src="https://image.pollinations.ai/prompt/Happy%20child%20celebrating%20math%20quiz%20completion%2C%20confetti%2C%20diploma%20in%20hand%2C%20education%20achievement?width=400&height=300" alt="Criança celebrando" class="mx-auto mb-6 rounded-lg shadow-md" style="display: block; max-width: 100%;">
+                    <p class="text-xl mb-6 text-gray-700 font-semibold text-center">
+                        Você acertou ${state.score} de ${total} perguntas! ${finalFeedback}
+                    </p>
+                    <div class="text-center">
+                        <button class="btn btn-primary" onclick="resetMathQuiz()">
+                            Tentar Novamente
+                        </button>
+                    </div>
+                `;
+            }
+
+            const questionData = state.questions[state.currentIndex];
+            const shuffledOptions = shuffleArray([...questionData.options]);
+
+            const feedbackHTML = lastQuizFeedback.type 
+                ? `<div class="feedback-box feedback-${lastQuizFeedback.type}">${lastQuizFeedback.message}</div>` 
+                : '';
+            
+            setTimeout(() => { lastQuizFeedback = { type: '', message: '' }; }, 1); 
+
+            const optionsHTML = shuffledOptions.map(option => `
+                <button class="btn btn-outline" 
+                        onclick="quizStates.matematica.checkAnswer(${option.isCorrect})">
+                    ${option.answer}
+                </button>
+            `).join(''); 
+
+            return `
+                ${feedbackHTML}
+                <img src="${subjects['matematica'].image_content}" alt="Quiz de Matemática" class="mx-auto mb-6 rounded-lg shadow-md" style="display: block; max-width: 100%;">
+                <p class="text-xl mb-6 text-gray-700 font-semibold text-center">
+                    Pergunta ${state.currentIndex + 1} de ${total}: ${questionData.question.replace(/\*\*/g, '<strong>')}
+                </p>
+                <div class="quiz-options">
+                    ${optionsHTML}
+                </div>
+                <p class="math-score text-center" style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">
+                    Sua Pontuação Atual: ${state.score} ⭐
+                </p>
+            `;
+        }
+
+        // --- LÓGICA DO QUIZ GENÉRICO ---
+        function checkGenericQuizAnswer(subjectKey, isCorrect) {
+            const state = quizStates[subjectKey];
+            const currentIndex = state.currentIndex;
+            
+            if (isCorrect) {
+                state.score = Math.min(state.score + 1, state.totalQuestions); 
+                const currentQuestion = state.questions[currentIndex];
+                const correctOption = currentQuestion.options.find(opt => opt.isCorrect === true);
+                const rationale = correctOption ? correctOption.rationale : 'Justificativa não encontrada.';
+                
+                lastQuizFeedback = { type: 'success', message: `Resposta correta! ✔️ ${rationale} (+${state.xpGained} XP)` };
+                gainXP(state.xpGained);
+            } else {
+                const currentQuestion = state.questions[currentIndex];
+                const correctOption = currentQuestion.options.find(opt => opt.isCorrect === true);
+                const rationale = correctOption ? correctOption.rationale : 'Justificativa não encontrada.';
+                lastQuizFeedback = { type: 'error', message: `Resposta incorreta. ❌ ${rationale}` };
+            }
+            
+            if (currentIndex < state.questions.length) {
+                state.currentIndex++;
+            }
+            checkBadges();
+            render();
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        function resetGenericQuiz(subjectKey) {
+            quizStates[subjectKey].currentIndex = 0;
+            quizStates[subjectKey].score = 0;
+            lastQuizFeedback = { type: '', message: '' };
+            render();
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        function getGenericQuizContent(subjectKey) {
+            const state = quizStates[subjectKey];
+            const totalQuestions = state.totalQuestions;
+
+            if (state.currentIndex >= totalQuestions) {
+                const finalFeedback = state.score === totalQuestions ? 'Perfeito! Você é um mestre nesta matéria! 🎉' : `Ótimo! Você acertou ${state.score} de ${totalQuestions} perguntas!`;
+                
+                return `
+                    <h3 class="text-center mb-6" style="color: var(--primary);">Quiz de ${subjects[subjectKey].cardTitle} Concluído! 🥳</h3>
+                    <img src="https://image.pollinations.ai/prompt/Child%20with%20a%20trophy%20for%20learning%2C%20colorful%20confetti%2C%20diploma%20in%20hand%2C%20celebration%2C%205th%20grade%20achievement?width=400&height=300" alt="Quiz Concluído" class="mx-auto mb-6 rounded-lg shadow-md" style="display: block; max-width: 100%;">
+                    <p class="text-xl mb-6 text-gray-700 font-semibold text-center">
+                        ${finalFeedback}
+                    </p>
+                    <div class="text-center">
+                        <button class="btn btn-primary" onclick="quizStates['${subjectKey}'].reset('${subjectKey}')">
+                            Tentar Novamente
+                        </button>
+                    </div>
+                `;
+            }
+
+            const questionData = state.questions[state.currentIndex];
+            const shuffledOptions = shuffleArray([...questionData.options]);
+            
+            const feedbackHTML = lastQuizFeedback.type 
+                ? `<div class="feedback-box feedback-${lastQuizFeedback.type}">${lastQuizFeedback.message}</div>` 
+                : '';
+            
+            setTimeout(() => { lastQuizFeedback = { type: '', message: '' }; }, 1); 
+
+            const optionsHTML = shuffledOptions.map(option => `
+                <button class="btn btn-outline" 
+                        onclick="quizStates['${subjectKey}'].checkAnswer('${subjectKey}', ${option.isCorrect})">
+                    ${option.text}
+                </button>
+            `).join(''); 
+
+            return `
+                ${feedbackHTML}
+                <img src="${subjects[subjectKey].image_content}" alt="Imagem de conteúdo" class="mx-auto mb-6 rounded-lg shadow-md" style="display: block; max-width: 100%;">
+                <p class="text-xl mb-6 text-gray-700 font-semibold text-center">
+                    Pergunta ${state.currentIndex + 1} de ${totalQuestions}: ${questionData.question.replace(/\*\*/g, '<strong>')}
+                </p>
+                <div class="quiz-options">
+                    ${optionsHTML}
+                </div>
+            `;
+        }
+
+        // --- LÓGICA DE ATIVIDADE INTERATIVA DITADO ---
+        function getDitadoContent() {
+            const activityData = interactiveActivities['ditado-interativo'];
+            const container = document.getElementById('interactive-activity');
+            const wordData = activityData.words[activityData.currentIndex];
+
+            if (!wordData) {
+                container.innerHTML = `
+                    <h4 class="text-center" style="color: var(--success);">Ditado Concluído! 🎉</h4>
+                    <p class="text-center text-lg">Você praticou todas as palavras difíceis. Recebeu ${activityData.xpReward} XP!</p>
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary" onclick="resetActivity('ditado-interativo'); setCurrentActivity('')">Refazer Ditado</button>
+                    </div>
+                `;
+                gainXP(activityData.xpReward);
+                return;
+            }
+
+            container.innerHTML = `
+                <p class="text-center text-lg mb-4">Palavra ${activityData.currentIndex + 1} de ${activityData.words.length}:</p>
+                <h4 class="text-center mb-6" style="color: var(--primary); font-size: 2rem;">
+                    ${wordData.hint}
+                </h4>
+                <input type="text" id="ditado-input" class="input-activity mx-auto mb-4" placeholder="Digite aqui a palavra..." onkeydown="if(event.key === 'Enter') checkDitadoAnswer()">
+                <div class="text-center">
+                    <button class="btn btn-primary" onclick="checkDitadoAnswer()">Verificar</button>
+                </div>
+                <div id="ditado-feedback" class="feedback-box" style="display:none; margin-top: 1.5rem;"></div>
+            `;
+            document.getElementById('ditado-input').focus();
+        }
+
+        function checkDitadoAnswer() {
+            const inputElement = document.getElementById('ditado-input');
+            const feedbackElement = document.getElementById('ditado-feedback');
+            const activityData = interactiveActivities['ditado-interativo'];
+            const correctWord = activityData.words[activityData.currentIndex].word;
+            const userAnswer = inputElement.value.trim();
+
+            if (userAnswer.toLowerCase() === correctWord.toLowerCase()) {
+                feedbackElement.className = 'feedback-box feedback-success';
+                feedbackElement.textContent = `Correto! ✔️ A palavra é: ${correctWord}`;
+                activityData.currentIndex++;
+                
+                setTimeout(() => {
+                    getInteractiveActivityContent();
+                }, 1000);
+
+            } else {
+                feedbackElement.className = 'feedback-box feedback-error';
+                feedbackElement.textContent = `Incorreto. ❌ Preste atenção na dica e tente novamente!`;
+            }
+            feedbackElement.style.display = 'block';
+            saveProgress(); // SALVA O PROGRESSO
+        }
+        
+        // --- LÓGICA DE ATIVIDADE INTERATIVA ELEMENTOS ---
+        function getElementosContent() {
+            const activityData = interactiveActivities['desafio-elementos'];
+            const container = document.getElementById('interactive-activity');
+            const elementData = activityData.elements[activityData.currentIndex];
+
+            if (!elementData) {
+                container.innerHTML = `
+                    <h4 class="text-center" style="color: var(--success);">Desafio Concluído! 🧪</h4>
+                    <p class="text-center text-lg">Você identificou todos os elementos! Recebeu ${activityData.xpReward} XP!</p>
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary" onclick="resetActivity('desafio-elementos'); setCurrentActivity('')">Refazer Desafio</button>
+                    </div>
+                `;
+                 gainXP(activityData.xpReward);
+                return;
+            }
+
+            container.innerHTML = `
+                <p class="text-center text-lg mb-4">Elemento ${activityData.currentIndex + 1} de ${activityData.elements.length}:</p>
+                <div class="text-center element-symbol">${elementData.symbol}</div>
+                <input type="text" id="elementos-input" class="input-activity mx-auto mb-4" placeholder="Qual o nome deste elemento?" onkeydown="if(event.key === 'Enter') checkElementosAnswer()">
+                <div class="text-center">
+                    <button class="btn btn-primary" onclick="checkElementosAnswer()">Verificar</button>
+                </div>
+                <div id="elementos-feedback" class="feedback-box" style="display:none; margin-top: 1.5rem;"></div>
+            `;
+            document.getElementById('elementos-input').focus();
+        }
+
+        function checkElementosAnswer() {
+            const inputElement = document.getElementById('elementos-input');
+            const feedbackElement = document.getElementById('elementos-feedback');
+            const activityData = interactiveActivities['desafio-elementos'];
+            const correctName = activityData.elements[activityData.currentIndex].name;
+            const userAnswer = inputElement.value.trim();
+
+            if (userAnswer.toLowerCase() === correctName.toLowerCase()) {
+                feedbackElement.className = 'feedback-box feedback-success';
+                feedbackElement.textContent = `Correto! ✔️ O elemento é: ${correctName}`;
+                activityData.currentIndex++;
+                
+                setTimeout(() => {
+                    getInteractiveActivityContent();
+                }, 1000);
+
+            } else {
+                feedbackElement.className = 'feedback-box feedback-error';
+                feedbackElement.textContent = `Incorreto. ❌ O nome correto é: ${correctName}. Tente lembrar!`;
+            }
+            feedbackElement.style.display = 'block';
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        function resetActivity(activityKey) {
+            if (interactiveActivities[activityKey]) {
+                interactiveActivities[activityKey].currentIndex = 0;
+            }
+            saveProgress(); // SALVA O PROGRESSO
+        }
+
+        // --- RENDERIZAÇÃO E ATUALIZAÇÃO ---
+        function getInteractiveActivityContent() {
+            if (currentActivity === 'ditado-interativo') {
+                getDitadoContent();
+            } else if (currentActivity === 'desafio-elementos') {
+                getElementosContent();
+            } else {
+                document.getElementById('interactive-activity').innerHTML = `<p class="text-center text-lg">Atividade não encontrada.</p>`;
+            }
+        }
+
+        function updateScoreDisplay() {
+            // Pontuação por Matéria
+            document.getElementById('math-score-display').textContent = quizStates.matematica.score;
+            document.getElementById('math-total-display').textContent = quizStates.matematica.totalQuestions;
+            document.getElementById('portugues-score-display').textContent = quizStates.portugues.score;
+            document.getElementById('portugues-total-display').textContent = quizStates.portugues.totalQuestions;
+            document.getElementById('ciencias-score-display').textContent = quizStates.ciencias.score;
+            document.getElementById('ciencias-total-display').textContent = quizStates.ciencias.totalQuestions;
+            document.getElementById('historia-score-display').textContent = quizStates.historia.score;
+            document.getElementById('historia-total-display').textContent = quizStates.historia.totalQuestions;
+
+            // Progresso de Nível (XP)
+            const xpForNextLevel = playerLevel * XP_PER_LEVEL;
+            const xpProgress = totalXP - ((playerLevel - 1) * XP_PER_LEVEL);
+            const progressPercentage = Math.min((xpProgress / XP_PER_LEVEL) * 100, 100);
+
+            document.getElementById('current-level').textContent = playerLevel;
+            document.getElementById('total-xp').textContent = totalXP;
+            document.getElementById('xp-needed').textContent = xpForNextLevel;
+            document.getElementById('xp-progress-bar').style.width = `${progressPercentage}%`;
+        }
+
+        function render() {
+            // 1. Renderiza Badges
+            checkBadges();
+            renderBadges();
+
+            // 2. Renderiza Conteúdo Principal
+            const contentSection = document.getElementById('subject-content');
+            const activityArea = document.getElementById('activity-area');
+
+            if (currentActivity) {
+                // Modo Atividade Interativa
+                contentSection.style.display = 'none';
+                activityArea.style.display = 'block';
+                
+                const activityData = interactiveActivities[currentActivity];
+                if (activityData) {
+                    document.getElementById('activity-message').innerHTML = `Iniciando: <strong>${activityData.title}</strong>! ${activityData.message}`;
+                    getInteractiveActivityContent();
+                }
+
+            } else if (currentSubject) {
+                // Modo Quiz/Matéria
+                contentSection.style.display = 'block';
+                activityArea.style.display = 'none';
+                
+                const subjectKey = currentSubject;
+                const data = subjects[subjectKey];
+                const state = quizStates[subjectKey];
+
+                const quizContent = state.getContent(subjectKey);
+
+                contentSection.innerHTML = `
+                    <h3 class="text-center mb-6" style="color: var(--primary-light);">
+                        ${data.title}
+                    </h3>
+                    ${quizContent}
+                `;
+            } else {
+                // Modo Home (Nenhuma Matéria/Atividade)
+                contentSection.style.display = 'block';
+                activityArea.style.display = 'none';
+                
+                contentSection.innerHTML = `
+                    <h3 class="text-center mb-6" style="color: var(--primary-light);">
+                        Selecione uma matéria para começar!
+                    </h3>
+                    <img src="https://image.pollinations.ai/prompt/Friendly%20cartoon%20character%20pointing%20to%20subject%20cards%2C%205th%20grade%20learning%20platform%20homepage?width=400&height=300" alt="Selecione uma matéria" class="mx-auto mb-6 rounded-lg shadow-md" style="display: block; max-width: 100%;">
+                    <p class="text-center text-lg text-gray-600">
+                        Navegue pelos cards acima e inicie seu quiz. Use a Área do Professor para ver seu **Nível** e **Conquistas**!
+                    </p>
+                `;
+            }
+
+            // 3. Renderiza os Cards das Matérias
+            const cardsContainer = document.getElementById('subject-cards');
+            cardsContainer.innerHTML = ''; 
+            
+            Object.keys(subjects).forEach(key => {
+                const subjectData = subjects[key];
+                const card = document.createElement('div');
+                card.className = `card ${currentSubject === key ? 'active-subject' : ''}`;
+                card.setAttribute('onclick', `setCurrentSubject('${key}')`);
+                
+                card.innerHTML = `
+                    <div class="card__title">${subjectData.cardTitle}</div>
+                    <div class="card__content">
+                        <img src="${subjectData.cardImage}" alt="${subjectData.cardTitle}">
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+            
+            // 4. Atualiza a exibição de pontuação
+            updateScoreDisplay();
+        }
+
+        // Inicializa o estado do quiz e a aplicação ao carregar a página
+        window.onload = () => {
+            // Carrega e inicializa os quizzes
+            initializeQuizzes();
+            render();
+        };
+    </script>
+</body>
+</html>
